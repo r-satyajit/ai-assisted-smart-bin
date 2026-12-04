@@ -1,0 +1,31 @@
+schema: spec-driven
+
+context: |
+  Project: Smart Waste Segregation Bin — Company Operations Platform (shared backend for future B2C Customer App & physical bin hardware).
+  Backend: Python 3.11+, FastAPI (/api/v1), SQLAlchemy 2.0 (SQLite dev / PostgreSQL prod via DATABASE_URL), bcrypt + PyJWT (never use passlib), WebSockets (/api/v1/ws/telemetry), pytest.
+  Frontend: Vite + React 18 (react@^18.3.1) + TypeScript (strict) + Tailwind CSS v3 + @react-three/fiber@^8.17 + @react-three/drei@^9.114 + three@^0.169 + @phosphor-icons/react.
+  Architecture: Strict Routers -> Services -> Adapters split. Physical hardware and AI vision must sit behind typed ABC adapters (Simulator/Serial/MQTT and Gemini/Mock/YOLO). Zero business logic in routers.
+  Waste Enum: BIODEGRADABLE (0 deg, Emerald #10B981), NON_BIODEGRADABLE (90 deg, Steel Blue #3B82F6), METAL (180 deg, Amber Gold #F59E0B), NON_SEGREGATABLE (270 deg, Crimson Red #EF4444).
+  Bin States: ACTIVE, FULL_SHUTDOWN (auto at any compartment >=100%), MANUALLY_OFF, SERVICE_UNLOCKED.
+  Roles: SUPER_ADMIN, FIELD_STAFF, AI_REVIEWER, FINANCE_MANAGER (enforced on both frontend drawer/routes and backend API).
+  UI Rules: Read and strictly follow docs/ui-rules.md. No Inter/Geist/Space Grotesk (use IBM Plex Sans + IBM Plex Mono). No lucide-react, drop shadows, glassmorphism, purple gradients, glows, dot grids, left accent stripes, or emojis. Buttons must be 1-2 words (Verb + Object) with all 6 states; modals pair Cancel + action verb.
+
+rules:
+  proposal:
+    - Keep scope focused on one vertical slice and state impact on future B2C app or physical hardware adapters.
+  specs:
+    - Define testable WHEN/THEN scenarios including RBAC 403 cases and exact actionable error messages.
+  design:
+    - Keep physical hardware and AI models behind typed ABC adapter interfaces with zero business logic in routers.
+  tasks:
+    - Include backend pytest cases for every state transition, RBAC rule, and math formula.
+    - Include frontend `npx tsc --noEmit && npm run build` and UI rule grep audit checks for any UI task.
+
+operations:
+  apply:
+    guidance:
+      - Run pytest after backend tasks and `npx tsc --noEmit && npm run build` after frontend tasks before marking tasks complete.
+      - Never mark a task complete with failing tests, TypeScript errors, or banned UI patterns.
+  archive:
+    guidance:
+      - Confirm all tasks are checked and summarize updated specs before archiving.
